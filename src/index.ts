@@ -4,6 +4,7 @@ import {
   ParticipantActivities,
   registerPlugin
 } from '@pexip/plugin-api'
+import { logger } from './logger'
 
 const PLUGIN_VERSION = 0
 const EMPTY = 0
@@ -47,7 +48,7 @@ const handleParticipantLeave = async (
 plugin.events.participantsActivities.add((activities) => {
   for (const { activity } of activities) {
     if (activity.type === ParticipantActivities.Leave) {
-      handleParticipantLeave(activity.participant).catch(console.error)
+      handleParticipantLeave(activity.participant).catch(logger.error)
     } else {
       handleParticipantUpdate(activity.participant)
     }
@@ -94,16 +95,16 @@ button.onClick.add(async () => {
       if (pendingAdps.delete(input.adp)) {
         plugin.ui
           .showToast({ message: `Calling to ${input.adp}` })
-          .catch(console.error)
+          .catch(logger.error)
         plugin.conference
           .dialOut({
             protocol: 'sip',
             role: 'GUEST',
             destination: input.adp
           })
-          .catch(console.error)
+          .catch(logger.error)
       }
-      form.remove().catch(console.error)
+      form.remove().catch(logger.error)
     })
   }
 })
